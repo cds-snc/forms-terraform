@@ -139,7 +139,7 @@ jobs:
         with:
           lambda-folder-name: ${{ matrix.image }}
           push: true
-          tag: ${{ github.sha }}
+          tag: ${{ env.VERSION }}
           aws-role-to-assume: arn:aws:iam::${{ env.AWS_ACCOUNT_ID }}:role/forms-terraform-apply
           aws-role-session-name: TFApply
           aws-region: ${{ env.AWS_REGION }}
