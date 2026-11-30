@@ -1,4 +1,5 @@
 common: &common
+  - "lambda-code/common/**"
   - "pnpm-workspace.yaml"
   - "pnpm-lock.yaml"
   - "tsconfig.json"
