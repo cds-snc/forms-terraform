@@ -117,7 +117,9 @@ jobs:
         env:
           FILTERED_LAMBDAS: ${{ steps.filtered-lambdas.outputs.changes }}
           ALL_LAMBDAS: ${{ steps.all-lambdas.outputs.changes }}
-        run: echo "lambdas=${FILTERED_LAMBDAS:-$ALL_LAMBDAS}" >> $GITHUB_OUTPUT
+        run: |
+          LAMBDAS=$(echo "${FILTERED_LAMBDAS:-$ALL_LAMBDAS}" | jq -c 'map(select(. != "common"))')
+          echo "lambdas=$LAMBDAS" >> $GITHUB_OUTPUT
 
   detect-idp-changes:
     needs: terragrunt-apply-ecr-only
