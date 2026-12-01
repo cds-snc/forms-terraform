@@ -49,3 +49,110 @@ resource "aws_cloudwatch_log_group" "overdue_responses_confirmator" {
 
   tags = var.core_tags
 }
+
+resource "aws_iam_role" "overdue_responses_confirmator_state_machine" {
+  name = "overdue-responses-confirmator-state-machine"
+
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Action = "sts:AssumeRole"
+        Effect = "Allow"
+        Principal = {
+          Service = "states.amazonaws.com"
+        }
+      }
+    ]
+  })
+}
+
+resource "aws_iam_role_policy" "overdue_responses_confirmator_state_machine" {
+  name = "overdue-responses-confirmator-state-machine-to-invoke-lambda"
+  role = aws_iam_role.overdue_responses_confirmator_state_machine.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Action = [
+          "lambda:InvokeFunction"
+        ]
+        Effect   = "Allow"
+        Resource = aws_lambda_function.overdue_responses_confirmator.arn
+      }
+    ]
+  })
+}
+
+resource "aws_sfn_state_machine" "overdue_responses_confirmator_state_machine" {
+  # checkov:skip=CKV_AWS_285:CloudWatch execution logging is not required for this state machine
+  # checkov:skip=CKV_AWS_284:X-Ray tracing is not required for this state machine
+
+  depends_on = [
+    aws_iam_role_policy.overdue_responses_confirmator_state_machine
+  ]
+
+  name     = "overdue-responses-confirmator-state-machine"
+  role_arn = aws_iam_role.overdue_responses_confirmator_state_machine.arn
+  type     = "STANDARD"
+
+  definition = jsonencode({
+    Comment = "Invoke the 'overdue-responses-confirmator' Lambda function once for each form identifier"
+
+    StartAt = "ReadFormIdentifiers"
+
+    States = {
+      ReadFormIdentifiers = {
+        Type           = "Map"
+        ItemsPath      = "$.formIds"
+        MaxConcurrency = 10
+
+        ItemSelector = {
+          "formId.$" = "$$.Map.Item.Value"
+        }
+
+        ItemProcessor = {
+          ProcessorConfig = {
+            Mode = "INLINE"
+          }
+
+          StartAt = "InvokeOverdueResponsesConfirmatorLambda"
+
+          States = {
+            InvokeOverdueResponsesConfirmatorLambda = {
+              Type     = "Task"
+              Resource = "arn:aws:states:::lambda:invoke"
+
+              Parameters = {
+                FunctionName = aws_lambda_function.overdue_responses_confirmator.arn
+                "Payload.$"  = "$"
+              }
+
+              OutputPath = "$.Payload"
+
+              Retry = [
+                {
+                  ErrorEquals = [
+                    "Lambda.ServiceException",
+                    "Lambda.AWSLambdaException",
+                    "Lambda.SdkClientException",
+                    "Lambda.TooManyRequestsException"
+                  ]
+
+                  IntervalSeconds = 10
+                  BackoffRate     = 2
+                  MaxAttempts     = 3
+                }
+              ]
+
+              End = true
+            }
+          }
+        }
+
+        End = true
+      }
+    }
+  })
+}
