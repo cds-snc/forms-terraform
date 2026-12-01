@@ -1,5 +1,23 @@
 # Changelog
 
+## [3.49.0](https://github.com/cds-snc/forms-terraform/compare/v3.48.12...v3.49.0) (2026-11-30)
+
+
+### Features
+
+* introduce overdue responses confirmator lambda ([#1531](https://github.com/cds-snc/forms-terraform/issues/1531)) ([1806552](https://github.com/cds-snc/forms-terraform/commit/180655254dc95ebe48844bfef889e87b2b0c4e66))
+
+
+### Miscellaneous Chores
+
+* avoid trying to deploy lambda common package as a lambda function during Staging deployment process ([#1564](https://github.com/cds-snc/forms-terraform/issues/1564)) ([e60219a](https://github.com/cds-snc/forms-terraform/commit/e60219a202579380e315cac02246511c0b73b669))
+* common package for lambda revamp ([#1521](https://github.com/cds-snc/forms-terraform/issues/1521)) ([af29cf1](https://github.com/cds-snc/forms-terraform/commit/af29cf16cf79e34c20f5e85859d8fd55e2ad8faf))
+* **deps:** lock file maintenance ([#1561](https://github.com/cds-snc/forms-terraform/issues/1561)) ([1044269](https://github.com/cds-snc/forms-terraform/commit/1044269114ca742838827230d7a3c7d826562c56))
+* **deps:** update all non-major github action dependencies ([#1558](https://github.com/cds-snc/forms-terraform/issues/1558)) ([d5d185d](https://github.com/cds-snc/forms-terraform/commit/d5d185de68db056d66c88350a07a36a372efc3e5))
+* increase memory size of notify-slack, form-archiver and reliablilty lambda functions ([#1565](https://github.com/cds-snc/forms-terraform/issues/1565)) ([5509f0e](https://github.com/cds-snc/forms-terraform/commit/5509f0e41f7b372c8dd361c5b018777cb2e8b4a9))
+* revert changes to production deployment script ([#1547](https://github.com/cds-snc/forms-terraform/issues/1547)) ([6301376](https://github.com/cds-snc/forms-terraform/commit/6301376c31298c34d09669dd37a17c4ec72a14bb))
+* use release version instead of release commit ID as lambda tag value ([#1563](https://github.com/cds-snc/forms-terraform/issues/1563)) ([32bf952](https://github.com/cds-snc/forms-terraform/commit/32bf95297987f6493ef0799c991951995e726196))
+
 ## [3.48.12](https://github.com/cds-snc/forms-terraform/compare/v3.48.11...v3.48.12) (2026-11-26)
 
 
