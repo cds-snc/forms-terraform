@@ -3,7 +3,7 @@
   "type": "module",
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "test": "vitest run",
+    "test": "vitest run --config ../../vitest.config.ts",
     "lint": "biome check --error-on-warnings --diagnostic-level=warn ."
   },
   "dependencies": {

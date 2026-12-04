@@ -2,7 +2,7 @@
   "type": "module",
   "scripts": {
     "build": "pnpm --recursive exec tsc -p tsconfig.json",
-    "test": "pnpm --recursive exec vitest run",
+    "test": "pnpm --recursive exec vitest run --config ../../vitest.config.ts",
     "lint": "pnpm --recursive exec biome check --error-on-warnings --diagnostic-level=warn --no-errors-on-unmatched ."
   },
   "devDependencies": {
@@ -10,6 +10,7 @@
     "@types/aws-lambda": "catalog:",
     "@types/node": "catalog:",
     "aws-sdk-client-mock": "catalog:",
+    "aws-sdk-client-mock-vitest": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
   },

@@ -1,4 +1,5 @@
 import { vi } from "vitest";
+import "aws-sdk-client-mock-vitest/extend";
 
 export const contextualLoggerMock = {
   startInvocationContext: vi.fn(),

@@ -116,12 +116,16 @@ const handleCloudWatchLogEvent = async (logData: string) => {
   for (const log of parsedResult.logEvents) {
     const logMessage = safeParseLogIncludingJSON(log.message);
 
+    // The following lines are used to handle the old and new generation of lambda logs (introduced with lambda revamp)
+    const messageProperty = logMessage.msg || logMessage.message;
+    const severityLevelProperty = logMessage.severity || logMessage.severityLevel;
+
     // If logMessage is false, then the message is not JSON
     if (logMessage) {
       const message = `
-              ${logMessage.msg || logMessage.message}
+              ${messageProperty}
               ${logMessage.error && typeof logMessage.error === "string" ? "\n".concat(logMessage.error) : ""}
-              ${logMessage.severity ? "\n\nSeverity level: ".concat(logMessage.severity) : ""}
+              ${severityLevelProperty ? "\n\nSeverity level: ".concat(severityLevelProperty) : ""}
               `;
 
       console.log(
@@ -134,7 +138,7 @@ const handleCloudWatchLogEvent = async (logData: string) => {
         group: parsedResult.logGroup,
         message,
         level: logMessage.level ?? "",
-        severity: logMessage.severity ?? "",
+        severity: severityLevelProperty ?? "",
       }).catch(() => {
         didOneNotificationFailedToBeSent = true; // Flag failure but continue processing other logs in case there is a transient network error
       });
