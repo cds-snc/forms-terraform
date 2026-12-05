@@ -47,8 +47,8 @@ catalogs:
       specifier: ^2.2.26
       version: 2.2.28
     '@gcforms/database':
-      specifier: 1.1.10
-      version: 1.1.10
+      specifier: 1.2.3
+      version: 1.2.3
     '@gcforms/types':
       specifier: ^1.0.38
       version: 1.0.43
@@ -205,7 +205,7 @@ importers:
     dependencies:
       '@gcforms/database':
         specifier: 'catalog:'
-        version: 1.1.10(typescript@7.0.2)
+        version: 1.2.3(typescript@7.0.2)
 
   lambda-code/nagware:
     dependencies:
@@ -217,10 +217,10 @@ importers:
         version: 3.1181.0(@aws-sdk/client-dynamodb@3.1181.0)
       '@gcforms/connectors':
         specifier: 'catalog:'
-        version: 3.0.3
+        version: 3.0.3(supports-color@7.2.0)
       '@gcforms/database':
         specifier: 'catalog:'
-        version: 1.1.10(typescript@7.0.2)
+        version: 1.2.3(typescript@7.0.2)
       '@gcforms/types':
         specifier: 'catalog:'
         version: 1.0.43
@@ -238,7 +238,7 @@ importers:
         version: 3.1181.0(@aws-sdk/client-dynamodb@3.1181.0)
       '@gcforms/connectors':
         specifier: 'catalog:'
-        version: 3.0.3
+        version: 3.0.3(supports-color@7.2.0)
 
   lambda-code/notify-slack:
     dependencies:
@@ -292,7 +292,7 @@ importers:
         version: 2.2.28(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)(@gcforms/types@1.0.43)(supports-color@7.2.0)(typescript@7.0.2)
       '@gcforms/database':
         specifier: 'catalog:'
-        version: 1.1.10(typescript@7.0.2)
+        version: 1.2.3(typescript@7.0.2)
       '@gcforms/types':
         specifier: 'catalog:'
         version: 1.0.43
@@ -673,8 +673,8 @@ packages:
     peerDependencies:
       '@gcforms/types': '*'
 
-  '@gcforms/database@1.1.10':
-    resolution: {integrity: sha512-dt7XgKl2Bh3hG3bhiTCuXae2NyePZ4q/F+p0E9mvvQNfYZuSbrWzHNFM2H6aRqYvxzGefZAqJpIdy1jL1OEKUg==}
+  '@gcforms/database@1.2.3':
+    resolution: {integrity: sha512-/sh7LqPzHPQ/iOsIUdLsjOFCT/DD2atDVUkhkTEWswj7tNBOfUzv5r8xbi9AC+ytC+aEy7O0x//PAcAjxhf6/Q==}
 
   '@gcforms/types@1.0.43':
     resolution: {integrity: sha512-oYirodMZW1j1D/QulJdcjQVwxKpAtmj7MhsPqtL6vWBitz2d5zW4z7kBROu+xMElTrEejIw/2dlhgc2w1Dd/Tg==}
@@ -2485,19 +2485,7 @@ snapshots:
       '@aws-sdk/client-secrets-manager': 3.1181.0
       '@aws-sdk/client-sqs': 3.1181.0
       '@aws-sdk/lib-dynamodb': 3.1181.0(@aws-sdk/client-dynamodb@3.1181.0)
-      axios: 1.21.1
-      postgres: 3.4.10
-    transitivePeerDependencies:
-      - debug
-      - supports-color
-
-  '@gcforms/connectors@3.0.3':
-    dependencies:
-      '@aws-sdk/client-dynamodb': 3.1181.0
-      '@aws-sdk/client-secrets-manager': 3.1181.0
-      '@aws-sdk/client-sqs': 3.1181.0
-      '@aws-sdk/lib-dynamodb': 3.1181.0(@aws-sdk/client-dynamodb@3.1181.0)
-      axios: 1.21.1
+      axios: 1.21.1(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)
       postgres: 3.4.10
     transitivePeerDependencies:
       - debug
@@ -2536,7 +2524,7 @@ snapshots:
       - unrun
       - vue-tsc
 
-  '@gcforms/database@1.1.10(typescript@7.0.2)':
+  '@gcforms/database@1.2.3(typescript@7.0.2)':
     dependencies:
       '@aws-sdk/client-secrets-manager': 3.1181.0
       '@prisma/adapter-pg': 7.8.0
@@ -2955,16 +2943,6 @@ snapshots:
       '@types/sinon': 17.0.4
       sinon: 18.0.1
       tslib: 2.9.1
-
-  axios@1.21.1:
-    dependencies:
-      follow-redirects: 1.16.3(debug@4.4.3(supports-color@7.2.0))
-      form-data: 4.0.6
-      https-proxy-agent: 5.0.1(supports-color@7.2.0)
-      proxy-from-env: 2.1.0
-    transitivePeerDependencies:
-      - debug
-      - supports-color
 
   axios@1.21.1(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0):
     dependencies:
