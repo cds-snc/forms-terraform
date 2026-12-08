@@ -47,6 +47,7 @@ module "gc_forms_code_pipeline" {
 
   # Run database migration process
   custom_post_build_commands = [
+    "corepack enable",
     "pnpm install --filter @gcforms/database...",
     "pnpm run db:generate",
     "pnpm run db:prod"
