@@ -1,5 +1,19 @@
 # Changelog
 
+## [3.50.1](https://github.com/cds-snc/forms-terraform/compare/v3.50.0...v3.50.1) (2026-12-09)
+
+
+### Bug Fixes
+
+* Add filter to pnpm during post build ([#1577](https://github.com/cds-snc/forms-terraform/issues/1577)) ([5f5ab8b](https://github.com/cds-snc/forms-terraform/commit/5f5ab8bcf74b555eb97a413a7e5200cfd376a021))
+
+
+### Miscellaneous Chores
+
+* add corepack ([#1575](https://github.com/cds-snc/forms-terraform/issues/1575)) ([f6edb21](https://github.com/cds-snc/forms-terraform/commit/f6edb21cb653424dccb0a7cf79a1ba3480dc7ef4))
+* Bump build to node 26 ([#1576](https://github.com/cds-snc/forms-terraform/issues/1576)) ([62641e2](https://github.com/cds-snc/forms-terraform/commit/62641e2631b4dc44b27e4d424b76879c0fbf6cc5))
+* update pipeline to use pnpm for forms app ([#1573](https://github.com/cds-snc/forms-terraform/issues/1573)) ([7eb7b70](https://github.com/cds-snc/forms-terraform/commit/7eb7b70db619d02c5deb1c0a726a6b4c752d6578))
+
 ## [3.50.0](https://github.com/cds-snc/forms-terraform/compare/v3.49.0...v3.50.0) (2026-12-01)
 
 
