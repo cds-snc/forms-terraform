@@ -49,8 +49,8 @@ module "gc_forms_code_pipeline" {
   custom_post_build_commands = [
     "corepack enable",
     "pnpm install --filter @gcforms/database...",
-    "pnpm run db:generate",
-    "pnpm run db:prod"
+    "pnpm run --filter @gcforms/database db:generate",
+    "pnpm run --filter @gcforms/database db:prod"
   ]
 
   core_tags = var.core_tags
