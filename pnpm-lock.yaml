@@ -63,7 +63,7 @@ catalogs:
       version: 4.1.0
     axios:
       specifier: ^1.19.0
-      version: 1.21.1
+      version: 1.23.0
     jose:
       specifier: ^6.2.9
       version: 6.2.18
@@ -119,7 +119,7 @@ importers:
         version: 3.1181.0(@aws-sdk/client-dynamodb@3.1181.0)
       axios:
         specifier: 'catalog:'
-        version: 1.21.1(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)
+        version: 1.23.0(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)
       jose:
         specifier: 'catalog:'
         version: 6.2.18
@@ -152,7 +152,7 @@ importers:
         version: 5.0.2
       '@gcforms/connectors':
         specifier: 2.2.21
-        version: 2.2.21
+        version: 2.2.21(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)
 
   lambda-code/cognito-pre-sign-up: {}
 
@@ -217,7 +217,7 @@ importers:
         version: 3.1181.0(@aws-sdk/client-dynamodb@3.1181.0)
       '@gcforms/connectors':
         specifier: 'catalog:'
-        version: 3.0.3
+        version: 3.0.3(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)
       '@gcforms/database':
         specifier: 'catalog:'
         version: 1.1.10(typescript@7.0.2)
@@ -238,7 +238,7 @@ importers:
         version: 3.1181.0(@aws-sdk/client-dynamodb@3.1181.0)
       '@gcforms/connectors':
         specifier: 'catalog:'
-        version: 3.0.3
+        version: 3.0.3(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)
 
   lambda-code/notify-slack:
     dependencies:
@@ -247,7 +247,7 @@ importers:
         version: 3.1181.0
       axios:
         specifier: 'catalog:'
-        version: 1.21.1(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)
+        version: 1.23.0(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)
 
   lambda-code/overdue-responses-confirmator:
     dependencies:
@@ -286,7 +286,7 @@ importers:
         version: 3.1181.0(@aws-sdk/client-dynamodb@3.1181.0)
       '@gcforms/connectors':
         specifier: 'catalog:'
-        version: 3.0.3(supports-color@7.2.0)
+        version: 3.0.3(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)
       '@gcforms/core':
         specifier: 'catalog:'
         version: 2.2.28(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)(@gcforms/types@1.0.43)(supports-color@7.2.0)(typescript@7.0.2)
@@ -1228,6 +1228,9 @@ packages:
   axios@1.21.1:
     resolution: {integrity: sha512-6eI5Q/Y4u/Um9dDlsRoq5pY2rxnUTv+L4PpLitnbk/i4jb3MxLZ5CsN5Ih3IysbeRYK4pR+P7qfMsOQl9fwwFQ==}
 
+  axios@1.23.0:
+    resolution: {integrity: sha512-S/cGPf+AbgUwF3JU0/oGMEcYCKIcO7srHhHN+Y72g1cP/3pk/S0a7jF8plEXjc+d4QxmTshmK3m7tvSYnEYuCQ==}
+
   birpc@2.9.0:
     resolution: {integrity: sha512-KrayHS5pBi69Xi9JmvoqrIgYGDkD6mcSe/i6YKi3w5kekCLzrX4+nawcXqrj2tIp50Kw/mT/s3p+GVK0A0sKxw==}
 
@@ -1294,6 +1297,7 @@ packages:
   dts-resolver@2.1.3:
     resolution: {integrity: sha512-bihc7jPC90VrosXNzK0LTE2cuLP6jr0Ro8jk+kMugHReJVLIpHz/xadeq3MhuwyO4TD4OA3L1Q8pBBFRc08Tsw==}
     engines: {node: '>=20.19.0'}
+    deprecated: 'Deprecated: oxc-resolver now has a built-in .d.ts resolver. Use ResolverFactory#resolveDtsSync from oxc-resolver >= 11.25.0 instead. See https://github.com/sxzz/dts-resolver#migration'
     peerDependencies:
       oxc-resolver: '>=11.0.0'
     peerDependenciesMeta:
@@ -1364,6 +1368,10 @@ packages:
 
   form-data@4.0.6:
     resolution: {integrity: sha512-vKatAh4SlVfgbv+YtmhiRjhEMJsYpsG1Y2rMQtR+SVSbytsSD1YGzDIcrAJmdFec88u/+VoGmxnl+80gL1tRCQ==}
+    engines: {node: '>= 6'}
+
+  form-data@4.0.7:
+    resolution: {integrity: sha512-ih1mhUKO67ZUiadFzRnVmvt++G5h/Cvz2+NBUrxB9ll8z89J3sTnvxRWFXPNttCUE0+XYUnWm8zrBx2xJ89J5g==}
     engines: {node: '>= 6'}
 
   fsevents@2.3.3:
@@ -2479,31 +2487,19 @@ snapshots:
       tslib: 2.9.1
     optional: true
 
-  '@gcforms/connectors@2.2.21':
+  '@gcforms/connectors@2.2.21(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)':
     dependencies:
       '@aws-sdk/client-dynamodb': 3.1181.0
       '@aws-sdk/client-secrets-manager': 3.1181.0
       '@aws-sdk/client-sqs': 3.1181.0
       '@aws-sdk/lib-dynamodb': 3.1181.0(@aws-sdk/client-dynamodb@3.1181.0)
-      axios: 1.21.1
+      axios: 1.21.1(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)
       postgres: 3.4.10
     transitivePeerDependencies:
       - debug
       - supports-color
 
-  '@gcforms/connectors@3.0.3':
-    dependencies:
-      '@aws-sdk/client-dynamodb': 3.1181.0
-      '@aws-sdk/client-secrets-manager': 3.1181.0
-      '@aws-sdk/client-sqs': 3.1181.0
-      '@aws-sdk/lib-dynamodb': 3.1181.0(@aws-sdk/client-dynamodb@3.1181.0)
-      axios: 1.21.1
-      postgres: 3.4.10
-    transitivePeerDependencies:
-      - debug
-      - supports-color
-
-  '@gcforms/connectors@3.0.3(supports-color@7.2.0)':
+  '@gcforms/connectors@3.0.3(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)':
     dependencies:
       '@aws-sdk/client-dynamodb': 3.1181.0
       '@aws-sdk/client-secrets-manager': 3.1181.0
@@ -2956,7 +2952,7 @@ snapshots:
       sinon: 18.0.1
       tslib: 2.9.1
 
-  axios@1.21.1:
+  axios@1.21.1(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0):
     dependencies:
       follow-redirects: 1.16.3(debug@4.4.3(supports-color@7.2.0))
       form-data: 4.0.6
@@ -2966,12 +2962,11 @@ snapshots:
       - debug
       - supports-color
 
-  axios@1.21.1(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0):
+  axios@1.23.0(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0):
     dependencies:
       follow-redirects: 1.16.3(debug@4.4.3(supports-color@7.2.0))
-      form-data: 4.0.6
+      form-data: 4.0.7
       https-proxy-agent: 5.0.1(supports-color@7.2.0)
-      proxy-from-env: 2.1.0
     transitivePeerDependencies:
       - debug
       - supports-color
@@ -3081,6 +3076,14 @@ snapshots:
       debug: 4.4.3(supports-color@7.2.0)
 
   form-data@4.0.6:
+    dependencies:
+      asynckit: 0.4.0
+      combined-stream: 1.0.8
+      es-set-tostringtag: 2.1.0
+      hasown: 2.0.4
+      mime-types: 2.1.35
+
+  form-data@4.0.7:
     dependencies:
       asynckit: 0.4.0
       combined-stream: 1.0.8
